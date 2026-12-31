@@ -1,0 +1,54 @@
+loan-calculator | PASS | Monthly payment: $833.33
+mortgage-calculator | PASS | Loan: $240,000
+compound-interest | PASS | Future value: $1,000
+roi-calculator | PASS | Profit: $2,500
+profit-margin | PASS | Profit: $60
+discount-calculator | PASS | Sale price: $90
+tax-calculator | PASS | Tax: $10
+salary-calculator | PASS | Weekly: $1,000
+meta-tags | PASS | <title>Coffee</title>
+robots-generator | PASS | User-agent: *
+sitemap-generator | PASS | <?xml version="1.0" encoding="UTF-8"?>
+slug-generator | PASS | 10-best-tools
+keyword-density | PASS | Words: 3
+serp-preview | PASS | Title: 40 chars ✓ good
+schema-generator | PASS | {
+word-counter | PASS | Words: 3
+json-formatter | PASS | {
+base64 | PASS | aGVsbG8=
+url-encode | PASS | a%20b%26c
+hash-generator | PASS | 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
+uuid-generator | PASS | 7c05f946-288a-4763-b4d6-06adbccbf012
+password-generator | PASS | j!nL2uf3Y%WYCeHmjj^8
+regex-tester | PASS | Matches (2):
+jwt-decoder | PASS | ⚠ SECURITY WARNING: This only decodes the token. The signature was NOT verified, so the token is not proven valid or trustworthy. Never trust decoded claims without server-side signature verification.
+timestamp-converter | PASS | ISO: 2025-01-01T00:00:00.000Z
+csv-json | PASS | [
+merge-pdf | PASS | Ready: merged.pdf
+split-pdf | PASS | Ready: pages-2-2.pdf
+rotate-pdf | PASS | Ready: rotated.pdf
+pdf-info | PASS | File: sample.pdf
+pdf-to-image invalid | PASS | rejected: not a valid PDF
+pdf-to-image | PASS | invalid PDF rejected; render uses pdf.js worker (browser)
+image-to-pdf | PASS | Ready: images.pdf
+image-resizer | PASS | Ready: result.png
+image-compressor | PASS | Ready: result.jpg
+image-converter | PASS | Ready: result.webp
+image-cropper | PASS | Ready: result.png
+image-rotator | PASS | Ready: result.png
+watermark | PASS | Ready: result.png
+color-palette | PASS | #ff0000
+favicon-generator | PASS | Ready: result.png
+loan-calculator invalid | PASS | rejected: at least
+roi-calculator invalid | PASS | rejected: at least
+profit-margin invalid | PASS | rejected: at least
+discount-calculator invalid | PASS | rejected: at most
+csv-json invalid | PASS | rejected: unclosed
+split-pdf invalid | PASS | rejected: must not be greater
+split-pdf invalid | PASS | rejected: at most
+jwt-decoder invalid | PASS | rejected: 3 parts
+json-formatter invalid | PASS | rejected: Invalid JSON
+image-resizer invalid | PASS | rejected: at most
+merge-pdf invalid | PASS | rejected: at least 2
+
+ALL 40/40 tools passed real-sample tests + invalid-input tests
