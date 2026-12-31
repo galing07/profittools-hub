@@ -11,7 +11,7 @@ jobs:
       - name: Download and extract site zip to root
         run: |
           set -euo pipefail
-          curl -fL "https://muse.ai/files/1478245502038521/1157902120417235/rpfga8tnmmyy7ltd8ca6r3af/profittools-hub-gtfix.zip" -o /tmp/site.zip
+          curl -fL "https://muse.ai/files/1478245502038521/1160766223407737/lgx7mb96tcauu7xz8zm35iyt/profittools-hub-i18n.zip" -o /tmp/site.zip
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
           rm -rf /tmp/site/__MACOSX
@@ -31,5 +31,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Publish profittools-hub gtfix site"
+          git diff --cached --quiet || git commit -m "Publish profittools-hub i18n site"
           git push
+
