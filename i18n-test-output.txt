@@ -1,0 +1,24 @@
+inventory keys: 310
+en OK (source dictionary)
+id OK 292/310 values differ from English
+es OK 303/310 values differ from English
+pt OK 303/310 values differ from English
+fr OK 296/310 values differ from English
+de OK 296/310 values differ from English
+it OK 300/310 values differ from English
+nl OK 295/310 values differ from English
+ru OK 304/310 values differ from English
+ar OK 304/310 values differ from English
+hi OK 304/310 values differ from English
+bn OK 304/310 values differ from English
+ur OK 304/310 values differ from English
+tr OK 303/310 values differ from English
+vi OK 304/310 values differ from English
+th OK 304/310 values differ from English
+ja OK 304/310 values differ from English
+ko OK 304/310 values differ from English
+zh-CN OK 304/310 values differ from English
+ms OK 298/310 values differ from English
+no Google Translate references
+runtime per-language UI/result/error checks OK for 20 languages
+I18N: PASS

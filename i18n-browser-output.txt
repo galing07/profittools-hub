@@ -1,0 +1,24 @@
+en PASS | explore: Explore All Tools → | result label: Monthly payment
+id PASS | explore: Jelajahi Semua Tools → | result label: Cicilan bulanan
+es PASS | explore: Explorar todas las herramientas → | result label: Pago mensual
+pt PASS | explore: Explorar todas as ferramentas → | result label: Pagamento mensal
+fr PASS | explore: Explorer tous les outils → | result label: Mensualité 
+de PASS | explore: Alle Tools entdecken → | result label: Monatsrate
+it PASS | explore: Esplora tutti gli strumenti → | result label: Rata mensile
+nl PASS | explore: Alle tools verkennen → | result label: Maandbetaling
+ru PASS | explore: Смотреть все инструменты → | result label: Ежемесячный платёж
+ar PASS | explore: استكشف كل الأدوات → | result label: الدفعة الشهرية
+hi PASS | explore: सभी टूल देखें → | result label: मासिक भुगतान
+bn PASS | explore: সব টুল দেখুন → | result label: মাসিক কিস্তি
+ur PASS | explore: تمام ٹولز دیکھیں → | result label: ماہانہ ادائیگی
+tr PASS | explore: Tüm Araçları Keşfet → | result label: Aylık ödeme
+vi PASS | explore: Khám phá tất cả công cụ → | result label: Khoản trả hằng tháng
+th PASS | explore: สำรวจเครื่องมือทั้งหมด → | result label: ค่างวดรายเดือน
+ja PASS | explore: すべてのツールを見る → | result label: 毎月の支払額
+ko PASS | explore: 모든 도구 탐색 → | result label: 월 상환액
+zh-CN PASS | explore: 浏览所有工具 → | result label: 每月还款
+ms PASS | explore: Terokai Semua Alat → | result label: Bayaran bulanan
+persistence PASS | ms survives reload
+placeholder PASS | sample placeholder stays English in id
+{"languages_passed": ["en", "id", "es", "pt", "fr", "de", "it", "nl", "ru", "ar", "hi", "bn", "ur", "tr", "vi", "th", "ja", "ko", "zh-CN", "ms"], "google_translate_requests": 0, "js_errors": []}
+I18N BROWSER: 20/20 languages PASS, 0 Google Translate requests
