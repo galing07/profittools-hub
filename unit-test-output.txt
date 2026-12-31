@@ -1,0 +1,50 @@
+loan-calculator | PASS | Monthly payment: $833.33
+mortgage-calculator | PASS | Loan: $240,000
+compound-interest | PASS | Future value: $1,000
+roi-calculator | PASS | Profit: $2,500
+profit-margin | PASS | Profit: $60
+discount-calculator | PASS | Sale price: $90
+tax-calculator | PASS | Tax: $10
+salary-calculator | PASS | Weekly: $1,000
+meta-tags | PASS | <title>Coffee</title>
+robots-generator | PASS | User-agent: *
+sitemap-generator | PASS | <?xml version="1.0" encoding="UTF-8"?>
+slug-generator | PASS | 10-best-tools
+keyword-density | PASS | Words: 3
+serp-preview | PASS | Title: 40 chars ✓ good
+schema-generator | PASS | {
+word-counter | PASS | Words: 3
+json-formatter | PASS | {
+base64 | PASS | aGVsbG8=
+url-encode | PASS | a%20b%26c
+hash-generator | PASS | 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
+uuid-generator | PASS | d762c652-9260-487f-a7f7-b8a445ada049
+password-generator | PASS | 75satPUA%zrZnv*a44^U
+regex-tester | PASS | Matches (2):
+jwt-decoder | PASS | ⚠ SECURITY WARNING: This only decodes the token. The signature was NOT verified, so the token is not proven valid or trustworthy. Never trust decoded claims without server-side signature verification.
+timestamp-converter | PASS | ISO: 2025-01-01T00:00:00.000Z
+csv-json | PASS | [
+merge-pdf | PASS | Ready: merged.pdf
+split-pdf | PASS | Ready: pages-2-2.pdf
+rotate-pdf | PASS | Ready: rotated.pdf
+pdf-info | PASS | File: sample.pdf
+pdf-to-image invalid | PASS | rejected: not a valid PDF
+loan-calculator invalid | PASS | rejected: at least
+roi-calculator invalid | PASS | rejected: at least
+profit-margin invalid | PASS | rejected: at least
+discount-calculator invalid | PASS | rejected: at most
+csv-json invalid | PASS | rejected: unclosed
+split-pdf invalid | PASS | rejected: must not be greater
+split-pdf invalid | PASS | rejected: at most
+jwt-decoder invalid | PASS | rejected: 3 parts
+json-formatter invalid | PASS | rejected: Invalid JSON
+image-resizer invalid | PASS | rejected: at most
+merge-pdf invalid | PASS | rejected: at least 2
+csv-json invalid | PASS | rejected: Malformed CSV
+csv-json invalid | PASS | rejected: Malformed CSV
+regex-tester invalid | PASS | rejected: timed out
+regex catastrophic | PASS | worker terminated at timeout, main thread responsive
+password rejection sampling | PASS | len/charset ok, secureIndex(6) counts {"0":1002,"1":1035,"2":989,"3":1007,"4":958,"5":1009}
+store localStorage | PASS | set/get/remove round-trip
+
+UNIT: 30/30 non-canvas tools passed + invalid-input tests. Remaining 10 canvas/render tools: real Chromium suite only.

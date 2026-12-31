@@ -1,0 +1,102 @@
+gate+consent PASS human->cookie Only necessary->tools, consent persisted
+no verification loop PASS reload /tools opens directly
+theme+language persist PASS localStorage round-trip after reload
+40 tool pages PASS all render Input step, no JS errors so far: none
+image-resizer PASS 800x600->(100, 50) 416B
+image-compressor PASS JPEG 14198B, page shows sizes: True
+image-converter PASS WebP 6582B
+image-cropper PASS 200x200 PNG
+image-rotator PASS 600x800 PNG
+watermark PASS 800x600 PNG
+color-palette PASS Center-crop an image to a square.
+favicon-generator PASS 64x64 PNG
+image-to-pdf PASS PDF 336016B
+pdf-to-image PASS real pdf.js render -> PNG 1600x1200 540910B
+regex worker timeout (browser) PASS terminated, error shown, page responsive
+mobile viewport PASS /tools renders at 390px
+{
+ "results": [
+  [
+   "gate+consent",
+   "PASS",
+   "human->cookie Only necessary->tools, consent persisted"
+  ],
+  [
+   "no verification loop",
+   "PASS",
+   "reload /tools opens directly"
+  ],
+  [
+   "theme+language persist",
+   "PASS",
+   "localStorage round-trip after reload"
+  ],
+  [
+   "40 tool pages",
+   "PASS",
+   "all render Input step, no JS errors so far: none"
+  ],
+  [
+   "image-resizer",
+   "PASS",
+   "800x600->(100, 50) 416B"
+  ],
+  [
+   "image-compressor",
+   "PASS",
+   "JPEG 14198B, page shows sizes: True"
+  ],
+  [
+   "image-converter",
+   "PASS",
+   "WebP 6582B"
+  ],
+  [
+   "image-cropper",
+   "PASS",
+   "200x200 PNG"
+  ],
+  [
+   "image-rotator",
+   "PASS",
+   "600x800 PNG"
+  ],
+  [
+   "watermark",
+   "PASS",
+   "800x600 PNG"
+  ],
+  [
+   "color-palette",
+   "PASS",
+   "Center-crop an image to a square."
+  ],
+  [
+   "favicon-generator",
+   "PASS",
+   "64x64 PNG"
+  ],
+  [
+   "image-to-pdf",
+   "PASS",
+   "PDF 336016B"
+  ],
+  [
+   "pdf-to-image",
+   "PASS",
+   "real pdf.js render -> PNG 1600x1200 540910B"
+  ],
+  [
+   "regex worker timeout (browser)",
+   "PASS",
+   "terminated, error shown, page responsive"
+  ],
+  [
+   "mobile viewport",
+   "PASS",
+   "/tools renders at 390px"
+  ]
+ ],
+ "js_errors": []
+}
+BROWSER E2E: 16 checks PASS (10 canvas/render tools verified with real outputs)

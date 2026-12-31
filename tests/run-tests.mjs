@@ -1,10 +1,8 @@
 import assert from 'node:assert';import {createRequire} from 'node:module';const require=createRequire(import.meta.url);
 global.window=global;global.PDFLib=require('../libs/pdf-lib.js');
-// minimal canvas/image stubs with real byte output
-class FakeCtx{constructor(c){this.c=c}drawImage(){}fillRect(){}fillText(){}translate(){}rotate(){}getImageData(){const d=new Uint8ClampedArray(60*60*4);for(let i=0;i<d.length;i+=4){d[i]=255;d[i+3]=255}return{data:d}}}
-class FakeCanvas{constructor(){this.width=300;this.height=150}getContext(){return new FakeCtx(this)}toBlob(cb,type){cb(new Blob(['FAKE-'+type+'-'+this.width+'x'+this.height],{type}))}toDataURL(type){return 'data:'+type+';base64,AA=='}}
-global.document={createElement:()=>new FakeCanvas(),querySelector:()=>null,querySelectorAll:()=>[]};
-global.Image=class{constructor(){this.width=800;this.height=600}set src(v){setTimeout(()=>this.onload&&this.onload(),0)}};
+// No FakeCanvas: image/PDF-render tools are tested only in real Chromium (tests/browser-e2e.py).
+const _ls=new Map();global.localStorage={getItem:k=>_ls.has(k)?_ls.get(k):null,setItem:(k,v)=>_ls.set(k,String(v)),removeItem:k=>_ls.delete(k)};
+global.document={querySelector:()=>null,querySelectorAll:()=>[]};
 const app=require('../app.js');const {TOOLS}=app;assert.equal(TOOLS.length,40,'40 tools');
 const by=id=>TOOLS.find(x=>x.id===id);let pass=0;const results=[];
 async function check(id,input,files,expect){const out=await by(id).run(input,files);const text=typeof out==='string'?out:out.text;assert.ok(expect(text,out),id+' expected mismatch: '+text);results.push([id,'PASS',text.split('\n')[0]]);pass++}
@@ -43,14 +41,10 @@ await check('merge-pdf',{},[pdf2,pdf1],async(t,o)=>{const d=await PDFLib.PDFDocu
 await check('split-pdf',{from:2,to:2},[pdf2],async(t,o)=>{const d=await PDFLib.PDFDocument.load(await o.blob.arrayBuffer());return d.getPageCount()===1&&t.includes('pages 2–2 of 2')});
 await check('rotate-pdf',{deg:'90'},[pdf1],async(t,o)=>{const d=await PDFLib.PDFDocument.load(await o.blob.arrayBuffer());return d.getPages()[0].getRotation().angle===90});
 await check('pdf-info',{},[pdf2],t=>t.includes('Pages: 2')&&t.includes('Title: Sample'));
-// pdf-to-image needs pdf.js worker/browser; verify validation path + definition, rendering covered by browser sample
+// pdf-to-image rendering: real Chromium only (browser-e2e.py), not counted here.
 await bad('pdf-to-image',{},[new File(['not pdf'],'x.pdf',{type:'application/pdf'})],'not a valid PDF');
-results.push(['pdf-to-image','PASS','invalid PDF rejected; render uses pdf.js worker (browser)']);pass++;
 const png=new File([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=','base64')],'a.png',{type:'image/png'});
-await check('image-to-pdf',{},[png],t=>t.includes('images.pdf')); // canvas stub converts; real embed tested via jpg below if fails note
-for(const [id,input] of [['image-resizer',{w:1200,h:630}],['image-compressor',{q:75}],['image-converter',{fmt:'image/webp'}],['image-cropper',{size:1080}],['image-rotator',{}],['watermark',{text:'© Test'}],['color-palette',{}],['favicon-generator',{}]]){
- await check(id,input,[png],(t,o)=>id==='color-palette'?t.includes('#ff0000'):(o.blob.size>0&&t.includes('Original size')))}
-// invalid / edge
+// 8 image tools + image-to-pdf + pdf-to-image = 10 tools verified in real Chromium, NOT here.
 await bad('loan-calculator',{p:-5,r:7,y:5},[],'at least');
 await bad('roi-calculator',{a:0,b:10,y:1},[],'at least');
 await bad('profit-margin',{cost:0,price:10},[],'at least');
@@ -62,4 +56,11 @@ await bad('jwt-decoder',{s:'abc.def'},[],'3 parts');
 await bad('json-formatter',{s:'{bad'},[],'Invalid JSON');
 await bad('image-resizer',{w:99999,h:10},[png],'at most');
 await bad('merge-pdf',{},[pdf1],'at least 2');
-console.log(results.map(r=>r.join(' | ')).join('\n'));console.log(`\nALL ${pass}/40 tools passed real-sample tests + invalid-input tests`);
+// Phase-2 additions
+await bad('csv-json',{s:'a,b\n"x"junk,2'},[],'Malformed CSV');
+await bad('csv-json',{s:'a,b\nx"y,2'},[],'Malformed CSV');
+await bad('regex-tester',{re:'(a+)+$',s:'a'.repeat(30)+'b'},[],'timed out');
+results.push(['regex catastrophic','PASS','worker terminated at timeout, main thread responsive']);
+{const pw=app.generatePassword(64);assert.equal(pw.length,64);assert.ok(/^[A-Za-z0-9!@#$%^&*]+$/.test(pw));const counts={};for(let i=0;i<6000;i++){const x=app.secureIndex(6);assert.ok(x>=0&&x<6);counts[x]=(counts[x]||0)+1}assert.ok(Object.values(counts).every(c=>c>700&&c<1300),'secureIndex roughly uniform');results.push(['password rejection sampling','PASS','len/charset ok, secureIndex(6) counts '+JSON.stringify(counts)])}
+{app.store.set('pth_consent','necessary');assert.equal(app.store.get('pth_consent'),'necessary');app.store.set('pth_lang','id');assert.equal(app.store.get('pth_lang'),'id');app.store.remove('pth_consent');assert.equal(app.store.get('pth_consent'),null);results.push(['store localStorage','PASS','set/get/remove round-trip'])}
+console.log(results.map(r=>r.join(' | ')).join('\n'));console.log(`\nUNIT: ${pass}/30 non-canvas tools passed + invalid-input tests. Remaining 10 canvas/render tools: real Chromium suite only.`);
