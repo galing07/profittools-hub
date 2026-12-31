@@ -1,0 +1,35 @@
+name: Publish site
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract site zip to root
+        run: |
+          set -euo pipefail
+          curl -fL "https://muse.ai/files/1478245502038521/2806062966519086/4c6j9c578w03pk1vymrbk0xw/profittools-hub.zip" -o /tmp/site.zip
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q /tmp/site.zip -d /tmp/site
+          rm -rf /tmp/site/__MACOSX
+          src=/tmp/site
+          if [ ! -f "$src/index.html" ] && [ ! -f "$src/package.json" ]; then
+            mapfile -t entries < <(find "$src" -mindepth 1 -maxdepth 1)
+            if [ "${#entries[@]}" -eq 1 ] && [ -d "${entries[0]}" ]; then src="${entries[0]}"; fi
+          fi
+          echo "Source: $src"
+          find "$src" -maxdepth 2 | head -n 100
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a "$src"/. .
+          ls -la
+          if [ ! -f index.html ] && [ ! -f package.json ]; then echo "No index.html or package.json at root"; exit 1; fi
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Publish profittools-hub site"
+          git push
