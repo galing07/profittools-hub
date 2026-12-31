@@ -19,8 +19,8 @@ jobs:
               s=s.replace(old,new)
           p.write_text(s)
           q=pathlib.Path('index.html'); h=q.read_text()
-          assert 'app.js?v=20261231c' in h
-          q.write_text(h.replace('app.js?v=20261231c','app.js?v=20261231d'))
+          assert 'src="/app.js"' in h
+          q.write_text(h.replace('src="/app.js"','src="/app.js?v=20261231d"'))
           print('patched')
           PY
           rm .github/workflows/patch-gate.yml
