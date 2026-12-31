@@ -11,7 +11,7 @@ jobs:
       - name: Download and extract site zip to root
         run: |
           set -euo pipefail
-          curl -fL "https://muse.ai/files/1478245502038521/2806062966519086/4c6j9c578w03pk1vymrbk0xw/profittools-hub.zip" -o /tmp/site.zip
+          curl -fL "https://muse.ai/files/1478245502038521/1180790870994652/chqgpg7lfun3ezjf1nka69ql/profittools-hub-upgraded.zip" -o /tmp/site.zip
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
           rm -rf /tmp/site/__MACOSX
